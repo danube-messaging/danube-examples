@@ -1,0 +1,5 @@
+topic_mappings:
+  - mqtt_pattern: "sensors/+/telemetry"
+    danube_topic: "/plant-7/telemetry"
+    extract_attributes:
+      device_id: "$1"

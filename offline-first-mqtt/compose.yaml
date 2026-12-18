@@ -1,0 +1,40 @@
+services:
+  cloud:
+    image: ghcr.io/danube-messaging/danube:v0.22.0
+    command: [up, standalone, --data-dir, /data, --listen, "0.0.0.0:6650", --advertised-addr, "cloud:6650"]
+    networks: [uplink]
+    volumes: [cloud-data:/data]
+
+  edge:
+    image: ghcr.io/danube-messaging/danube:v0.22.0
+    command:
+      - up
+      - edge
+      - --name
+      - plant-7
+      - --data-dir
+      - /data
+      - --cloud-endpoint
+      - http://cloud:6650
+      - --mqtt-listen
+      - 0.0.0.0:1883
+      - --edge-config
+      - /etc/danube/mapping.yaml
+    networks: [factory, uplink]
+    volumes:
+      - edge-data:/data
+      - ./mapping.yaml:/etc/danube/mapping.yaml:ro
+
+  sensor:
+    image: eclipse-mosquitto:2
+    entrypoint: ["/bin/sh", "-c", "exec sleep 1800"]
+    networks: [factory]
+
+networks:
+  factory:
+    internal: true
+  uplink:
+    internal: true
+volumes:
+  edge-data:
+  cloud-data:

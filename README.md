@@ -7,3 +7,4 @@ Runnable companions to [Danube in Action](https://dev-state.com/articles/).
 | [Branching event streams](branching-event-streams/) | Replay a pricing bug and check independent writes on two topics | Danube CLI, Go, Bash |
 | [Streaming to Iceberg](streaming-to-iceberg/) | Check live deliveries, evolve a JSON schema and query the resulting Iceberg table | Rust, Danube, Docker Compose, DuckDB |
 | [AI agent recovery](resilient-ai-agents/) | Crash a Python worker and compare redelivery with and without a checkpoint | Python, Danube CLI |
+| [Offline-first MQTT](offline-first-mqtt/) | Disconnect the uplink, restart the edge offline and verify every reading after recovery | Docker Compose, Bash, Mosquitto and Danube CLIs |
