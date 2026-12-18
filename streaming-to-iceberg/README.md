@@ -4,17 +4,24 @@ Run the experiment behind [Your message broker is also writing your lakehouse](h
 
 ## Prerequisites
 
-Use Linux or WSL with Bash, GNU coreutils, curl, Docker Engine with Compose v2 or newer, Python 3.12 with venv, a recent stable Rust toolchain, protoc and the native build dependencies in the [Danube build guide](https://danube-messaging.com/contributing/). Docker must be reachable from the shell. Allow network access for the initial build, images, Python package and DuckDB extensions.
+Use Linux or WSL with Bash, Git, GNU coreutils, curl, tar, Docker Engine with Compose v2 or newer, and Python 3.12 with venv. The sample Rust client needs stable Rust, a C compiler and `protoc`. Docker must be reachable from the shell. Allow network access for the initial downloads.
 
-Use a Danube 0.22.0 binary built with the lakehouse feature. To build it alongside this repository, start in their parent directory.
+## Get Danube
+
+The [official Danube v0.22.0 binaries](https://github.com/danube-messaging/danube/releases/tag/v0.22.0) include Iceberg export. If you already have this release on PATH, skip to [Run](#run). Otherwise, on x86-64 Linux or WSL, download and verify the broker in a temporary directory. Use the same shell for the next step.
 
 ```bash
-git clone --branch v0.22.0 --depth 1 https://github.com/danube-messaging/danube.git
-(cd danube && cargo build --locked -p danube-broker --features lakehouse)
-export DANUBE_BIN="$PWD/danube/target/debug/danube"
+release=https://github.com/danube-messaging/danube/releases/download/v0.22.0
+archive=danube-v0.22.0-x86_64-unknown-linux-gnu.tar.gz
+bin_dir=$(mktemp -d)
+curl -fsSL "$release/$archive" -o "$bin_dir/$archive" &&
+curl -fsSL "$release/checksums.txt" -o "$bin_dir/checksums.txt" &&
+(cd "$bin_dir" && sha256sum --ignore-missing -c checksums.txt && tar -xzf "$archive" danube) &&
+export DANUBE_BIN="$bin_dir/danube"
+"$DANUBE_BIN" --version
 ```
 
-If you already have the binary, set `DANUBE_BIN` to its absolute path or put `danube` on PATH. The broker and Rust SDK are separate builds.
+Check for `OK` and `danube 0.22.0` before continuing. The script uses `DANUBE_BIN` when set and otherwise looks for `danube` on PATH. Cargo builds only the sample client and its dependencies.
 
 ## Run
 
