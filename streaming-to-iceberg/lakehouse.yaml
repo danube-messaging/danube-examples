@@ -1,0 +1,17 @@
+topics:
+  - name: /default/orders
+    dispatch_strategy: reliable
+    schema_subject: orders-value
+
+lakehouse:
+  catalog:
+    type: rest
+    properties:
+      uri: http://127.0.0.1:18181
+      warehouse: s3://warehouse/
+  partition: day
+  flush_interval_seconds: 3
+  poll_interval_seconds: 2
+  topics:
+    /default/orders:
+      table: orders

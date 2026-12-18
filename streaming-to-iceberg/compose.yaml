@@ -1,0 +1,29 @@
+services:
+  s3:
+    image: versity/versitygw:v1.12.0
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        mkdir -p /data/danube /data/warehouse
+        exec versitygw --port :9000 --access lakehouse --secret lakehouse-secret --health /health posix /data
+    tmpfs: [/data]
+    ports: ["127.0.0.1:19000:9000"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+  catalog:
+    image: apache/iceberg-rest-fixture:1.10.0
+    depends_on:
+      s3:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: lakehouse
+      AWS_SECRET_ACCESS_KEY: lakehouse-secret
+      AWS_REGION: us-east-1
+      CATALOG_WAREHOUSE: s3://warehouse/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://s3:9000
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+    ports: ["127.0.0.1:18181:8181"]

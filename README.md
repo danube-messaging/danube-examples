@@ -5,3 +5,4 @@ Runnable companions to [Danube in Action](https://dev-state.com/articles/).
 | Example | What it verifies | Tools |
 | --- | --- | --- |
 | [Branching event streams](branching-event-streams/) | Replay a pricing bug and check independent writes on two topics | Danube CLI, Go, Bash |
+| [Streaming to Iceberg](streaming-to-iceberg/) | Check live deliveries, evolve a JSON schema and query the resulting Iceberg table | Rust, Danube, Docker Compose, DuckDB |

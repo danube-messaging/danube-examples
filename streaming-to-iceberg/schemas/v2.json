@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "item": {
+      "type": "string"
+    },
+    "qty": {
+      "type": "integer"
+    },
+    "country": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "item",
+    "qty"
+  ]
+}
